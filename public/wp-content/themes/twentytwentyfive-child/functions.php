@@ -28,5 +28,3 @@ add_action('template_include', function ($template) {
     error_log('TEMPLATE USED: ' . $template);
     return $template;
 });
-
-

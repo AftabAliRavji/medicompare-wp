@@ -89,6 +89,8 @@ class MediCompare {
         //DONT WANT OUT OF THE BOX PASSWORD CHANGE EMAIL TO BE SENT
         add_filter( 'send_password_change_email', '__return_false' );
 
+        add_action('wp_footer', [$this, 'mc_output_google_tag']);
+
         add_action('wp_footer', [$this, 'render_global_footer']);
 
         add_action('wp_enqueue_scripts', [$this, 'enqueue_static_page_assets']);
@@ -691,6 +693,23 @@ class MediCompare {
         );
     }
 
+    /**
+     * Output Google Tag Manager / Analytics tag
+     */
+    public function mc_output_google_tag() {
+
+        // Non-production for now
+        $tag_id = 'GTM-TD5C67WL';
+
+        ?>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=<?php echo esc_attr($tag_id); ?>"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+        <?php
+    }
 
 }
 

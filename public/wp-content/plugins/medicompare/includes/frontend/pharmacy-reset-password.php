@@ -31,6 +31,8 @@ class MediCompare_Pharmacy_Reset_Password {
 
         ob_start();
 
+        
+
         /* ⭐ ADD HEADER + ASSET PATH HERE */
             include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';
             /* ⭐ END HEADER */
@@ -154,6 +156,13 @@ class MediCompare_Pharmacy_Reset_Password {
 
         ob_start();
         ?>
+
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'reset_password_view'
+        });
+        </script>
 
         <?php
 

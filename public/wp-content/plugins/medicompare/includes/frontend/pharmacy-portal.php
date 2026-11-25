@@ -38,6 +38,18 @@ add_shortcode('mc_pharmacy_portal', function () {
 
     ob_start();
 
+    ?>
+    
+    <script>
+    console.log('PORTAL VIEW TEST');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'portal_view'
+    });
+    </script>
+
+    <?php
+
     // Base plugin asset URL
     $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
     include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';

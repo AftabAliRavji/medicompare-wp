@@ -207,6 +207,14 @@ function mc_welcome_signup_shortcode() {
     ob_start();
     ?>
 
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'welcome_signup_interest_view'
+    });
+    </script>
+
+
     <div class="mc-welcome-signup-page">
         <div class="mc-welcome-background-overlay"></div>
 

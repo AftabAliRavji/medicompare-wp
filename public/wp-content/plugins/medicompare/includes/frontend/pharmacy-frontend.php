@@ -441,6 +441,17 @@ public function render_dashboard() {
 
     ob_start();
 
+    ?>
+
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'dashboard_view'
+    });
+    </script>
+
+    <?php
+
     /* ⭐ ADD HEADER + ASSET PATH HERE */
     $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
     include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';
@@ -967,6 +978,17 @@ public function render_search() {
 
     ob_start();
 
+    ?>
+
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'search_view'
+    });
+    </script>
+
+    <?php
+
     /* ⭐ ADD HEADER + ASSET PATH HERE */
     $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
     include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';
@@ -1228,6 +1250,17 @@ public function render_orders_page() {
     }
 
     ob_start();
+
+    ?>
+    
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'orders_view'
+    });
+    </script>
+    
+    <?php   
 
     /* ⭐ ADD HEADER + ASSET PATH HERE */
     $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
@@ -1564,6 +1597,17 @@ public function render_orders_page() {
         $subscription_failed = isset($_GET['subscription_failed']);
 
         ob_start();
+
+        ?>
+
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'subscription_view'
+    });
+    </script>
+
+    <?php
 
         /* HEADER + LOGO */
         $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';

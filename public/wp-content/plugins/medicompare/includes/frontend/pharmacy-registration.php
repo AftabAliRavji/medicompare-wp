@@ -60,6 +60,17 @@ class MediCompare_Pharmacy_Registration {
 
         ob_start();
 
+        ?>
+
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'registration_view'
+    });
+    </script>
+
+    <?php
+
         /* ⭐ ADD HEADER + ASSET PATH HERE */
         $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
         include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';

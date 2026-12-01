@@ -77,6 +77,14 @@ class MediCompare_Pharmacy_Registration {
         /* ⭐ END HEADER */
 
         if (!empty($_GET['registered'])) {
+            ?>
+                <script>
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: 'pharmacy_registration_completed'
+                });
+                </script>
+            <?php
             echo '<div class="mc-success">Registration successful! Please wait for verification.</div>';
             return ob_get_clean();
         }

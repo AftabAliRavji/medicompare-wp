@@ -231,7 +231,18 @@ public function render_claim_form() {
 
 
     if (isset($_GET['claimed']) && $_GET['claimed'] == '1') {
+
+        ?>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'pharmacy_claim_completed'
+        });
+        </script>
+        <?php
+
         echo '<div class="mc-success">Your account has been created. You can now log in once verified.</div>';
+
         return ob_get_clean();
     }
 

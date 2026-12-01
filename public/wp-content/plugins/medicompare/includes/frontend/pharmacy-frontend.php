@@ -654,6 +654,17 @@ public function render_edit_details() {
 
     ob_start();
 
+    ?>
+    
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: 'edit_account_view'
+    });
+    </script>
+
+    <?php
+
     // Header + logo
     $mc_assets = plugin_dir_url(dirname(__FILE__, 2)) . 'assets/img/';
     include dirname(__FILE__, 3) . '/templates/header-pharmacy.php';
@@ -977,6 +988,38 @@ public function render_search() {
     ]);
 
     ob_start();
+
+    $current_user = wp_get_current_user();
+
+    error_log(
+        'SEARCH PAGE USER ID = ' .
+        $current_user->ID
+    );
+
+    if (
+        $current_user &&
+        get_transient(
+            'mc_login_success_' . $current_user->ID
+        )
+    ) {
+
+    error_log(
+        'LOGIN SUCCESS EVENT FIRING'
+    );
+
+        delete_transient(
+            'mc_login_success_' . $current_user->ID
+        );
+
+        ?>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: 'login_success'
+        });
+        </script>
+        <?php
+    }
 
     ?>
 

@@ -436,6 +436,18 @@ class MediCompare_Pharmacy_Login {
             }
         }
 
+
+        set_transient(
+            'mc_login_success_' . $user->ID,
+            true,
+            60
+        );
+
+        mc_debug(
+            'LOGIN SUCCESS TRANSIENT CREATED FOR USER ' .
+            $user->ID
+        );
+        
         wp_redirect(site_url('/pharmacy/search/'));
         exit;
     }
